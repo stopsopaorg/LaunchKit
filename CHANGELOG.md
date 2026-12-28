@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.3.0](https://github.com/stopsopaorg/LaunchKit/compare/v0.2.1...v0.3.0) (2026-12-28)
+
+
+### Features
+
+* **xx:** add ghrunner command for the self-hosted GitHub Actions runner ([6cd6ccc](https://github.com/stopsopaorg/LaunchKit/commit/6cd6ccc13e3705645209d7f7e33b5f64f56eb692))
+
+
+### Bug Fixes
+
+* **checks:** skip root safety for a system daemon which runs as another user ([0dbc797](https://github.com/stopsopaorg/LaunchKit/commit/0dbc7975cb33009ba5dce756974847ddb4fc623b))
+
 ## [0.2.1](https://github.com/stopsopa/LaunchKit/compare/v0.2.0...v0.2.1) (2026-12-23)
 
 
