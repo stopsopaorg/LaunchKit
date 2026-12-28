@@ -310,7 +310,7 @@ under launchd".
 | --- | --- | --- |
 | **On switch** / `enable`, `disable` | writes `enabled` in the config, then loads or unloads + `launchctl enable/disable` | until switched back, survives logins |
 | **Stop** | `bootout`: unloads the job. The only way to stop a kept-alive job, a signal would be answered by an immediate restart | until Start, a Sync, or the next login/boot |
-| **Start** | loads it if it was stopped, else `kickstart`. For a server: reports "running" once it stayed up 2 s. For a script: waits for the exit code | |
+| **Start** | loads it if it was stopped, else `kickstart`. For a server: reports "running" once it stayed up 2 s. For a script: the exit code, or "running" when it is still up after 5 s (it may be a long-lived process started by hand; `launchkit run` is the one which waits for the end) | |
 | **Restart** | `kickstart -k`: kills the instance and starts a new one | |
 
 Stop is the one place where launchd differs from the config on purpose. A stopped service is

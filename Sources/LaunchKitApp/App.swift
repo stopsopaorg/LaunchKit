@@ -293,7 +293,7 @@ struct DetailView: View {
                     .tip("Sync this service", "Makes launchd match config.yaml for this service only: regenerates its plist if it differs and reloads it. Shows the steps first. Needed after every change of the config, a changed service keeps running its old definition until then.")
                 Button { model.control(.start, row.id) } label: { Label("Start", systemImage: "play.fill") }
                     .disabled(report.job.running)
-                    .tip("Start", "Starts it now through launchd, with exactly the environment it gets at login, and loads it first if it was stopped. A script: waits for it and reports the exit code. A server: reports once it has stayed up.")
+                    .tip("Start", "Starts it now through launchd, with exactly the environment it gets at login, and loads it first if it was stopped. A script: reports the exit code, or says it is running when it is still up after 5 seconds. A server: reports once it has stayed up.")
                 Button { model.control(.stop, row.id) } label: { Label("Stop", systemImage: "stop.fill") }
                     .disabled(!report.job.loaded)
                     .tip("Stop", "Unloads it from launchd, so it is not restarted either. Temporary: it comes back with Start, with a Sync, or at the next login or boot. To keep it off, use the On switch in the list.")

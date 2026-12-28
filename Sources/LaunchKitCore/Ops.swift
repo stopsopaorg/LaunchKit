@@ -97,6 +97,10 @@ public struct Ops {
 
     private func settle(_ s: Service, target: String, baseline: Int, oldPid: Int? = nil) -> StartResult {
         let deadline = Date().addingTimeInterval(s.isLongRunning ? 15 : 60)
+        // A script which is still up after this long is reported as running instead of waiting
+        // for an exit which may never come: a job without KeepAlive can be a long-lived process
+        // started by hand (a self-hosted CI runner). `launchkit run` is the one which waits.
+        let stayedUp: TimeInterval = s.isLongRunning ? 2 : 5
         var upSince: Date?
         var last = JobState()
         while Date() < deadline {
@@ -105,7 +109,7 @@ public struct Ops {
             if fresh {
                 if upSince == nil { upSince = Date() }
                 // A server counts as started once it has stayed up for two seconds.
-                if s.isLongRunning, let t = upSince, Date().timeIntervalSince(t) >= 2 { break }
+                if let t = upSince, Date().timeIntervalSince(t) >= stayedUp { break }
             } else {
                 upSince = nil
                 if !last.running && (last.runs ?? 0) > baseline && !s.isLongRunning {
