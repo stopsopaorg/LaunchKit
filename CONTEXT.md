@@ -423,7 +423,8 @@ says (config edited and not synced), with "Sync now…"; orphans.
 active.
 
 **Detail tabs:** Checks, Logs (with Clear), launchd log, Plist (generated), launchctl (raw), Files
-(Copy / Open / Open in Finder per file). Every tab has "Copy all": checks and files as
+(Copy / Open / Open in Finder per file), Description (`description` of the config, selectable: it used
+to be a tooltip of the label, which can't be selected). Every tab has "Copy all": checks and files as
 `label: value` lines. Buttons Sync, Start, Stop, Restart.
 
 **Add / Edit sheet** (`ServiceEditor.swift` draws `ServiceForm`):

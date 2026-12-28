@@ -197,7 +197,7 @@ struct ContentView: View {
             }.width(44)
             TableColumn("Label") { row in
                 Text(row.id).font(.body.monospaced())
-                    .tip(row.id, (row.report.service.description?.trimmingCharacters(in: .whitespacesAndNewlines)).flatMap { $0.isEmpty ? nil : $0 } ?? "No description. Double-click the row to edit the service.")
+                    .tip(row.id, "What this service does and why: tab Description below, where the text can be selected. Double-click the row to edit the service.")
             }.width(min: 200, ideal: 300)
             TableColumn("Type") { row in
                 Text(row.report.service.kindTitle)
@@ -278,8 +278,9 @@ struct DetailView: View {
                     Text("Plist").tag(3)
                     Text("launchctl").tag(4)
                     Text("Files").tag(5)
+                    Text("Description").tag(6)
                 }.pickerStyle(.segmented).labelsHidden().fixedSize()
-                    .tip("Views of the selected service", "Checks: everything verified about it, with explanations.\nLogs: its own output (stdout / stderr files).\nlaunchd log: what launchd itself wrote about it, for a service which never started.\nPlist: the plist generated from the config.\nlaunchctl: launchd's raw description of the loaded job.\nFiles: every file which belongs to it, to copy, open or show in Finder.")
+                    .tip("Views of the selected service", "Checks: everything verified about it, with explanations.\nLogs: its own output (stdout / stderr files).\nlaunchd log: what launchd itself wrote about it, for a service which never started.\nPlist: the plist generated from the config.\nlaunchctl: launchd's raw description of the loaded job.\nFiles: every file which belongs to it, to copy, open or show in Finder.\nDescription: what it does and why, as written in the config.")
                 if tab == 1 {
                     Button("Clear") { clearLog() }
                         .disabled(Ops(env: model.env).logPaths(report.service).isEmpty)
@@ -307,6 +308,7 @@ struct DetailView: View {
             case 3: mono((try? PlistGenerator.generate(report.service, env: model.env)) ?? "")
             case 4: mono(report.job.loaded ? report.job.raw : "Not loaded in \(model.env.domainTarget(report.service.domain))")
             case 5: files
+            case 6: mono(descriptionText)
             default: mono(logText.isEmpty ? "(empty)" : logText, scrollToEnd: true)
             }
         }
@@ -320,6 +322,13 @@ struct DetailView: View {
                 try? await Task.sleep(nanoseconds: 2_000_000_000)
             }
         }
+    }
+
+    /// The description of the service from the config. Shown in a tab, not in a tooltip of the list:
+    /// it is usually long, has links and commands in it, and a tooltip can't be selected or copied.
+    var descriptionText: String {
+        (report.service.description?.trimmingCharacters(in: .whitespacesAndNewlines)).flatMap { $0.isEmpty ? nil : $0 }
+            ?? "No description. Double-click the row in the list to edit the service and add one."
     }
 
     /// The content of the current tab as plain text, for the Copy button.
@@ -348,6 +357,7 @@ struct DetailView: View {
         case 4: return report.job.loaded ? report.job.raw : "Not loaded in \(model.env.domainTarget(report.service.domain))"
         // label: absolute path, one file per line, in the order of the list
         case 5: return Ops(env: model.env).files(report.service).map { "\($0.title): \($0.path)" }.joined(separator: "\n") + "\n"
+        case 6: return descriptionText + "\n"
         default: return logText
         }
     }
