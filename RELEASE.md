@@ -54,7 +54,7 @@ it as a sentence about the app, not about the code.
 4. **Tag and GitHub release.** The merge is a push to `main`, so the workflow runs again: release-please creates
    the tag `vx.y.z` and the GitHub release with the notes.
 5. **Build.** Job `build` (only when a release was created) runs on the self-hosted runner of the
-   maintainer's mac (start it before merging: `xx ghrunner start`, the job waits in the queue up to 24 hours):
+   maintainer's mac (start it before merging: Start of `stopsopaorg.ghrunner` in LaunchKit, the job waits in the queue up to 24 hours):
 
    | step | command |
    | --- | --- |

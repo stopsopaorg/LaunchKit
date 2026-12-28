@@ -91,11 +91,6 @@ cat <<EEE
   xx cli      the freshly built launchkit CLI, e.g.: xx cli status
   xx install  copy the app to ~/Applications and link launchkit into /usr/local/bin
 
-  xx ghrunner start        start the self-hosted GitHub Actions runner of this mac (user ghrunner),
-  xx ghrunner stop         stop it, or say whether it runs (status). Jobs for it wait in the queue
-  xx ghrunner status       of GitHub until it is started
-  xx ghrunner              a menu to choose one of the three
-
   usage, config format   : README.md
   design and reasoning   : PLAN.md
   how to release         : RELEASE.md
@@ -189,15 +184,6 @@ set -e
 `,
       description: `release build, then copy the app to ~/Applications and link launchkit into /usr/local/bin  [scripts/install-app.sh]`,
       confirm: true,
-    },
-    [`ghrunner`]: {
-      command: `
-set -e
-
-# /Users/ghrunner/actions-runner is the runner of another repository: a runner serves one repository
-GHRUNNER_DIR="/Users/ghrunner/actions-runner-LaunchKit" /bin/bash scripts/ghrunner.sh "\${@}"
-`,
-      description: `self-hosted GitHub Actions runner of this mac, run as user ghrunner through sudo. Argument: start | stop | status, no argument: a menu to choose one  [scripts/ghrunner.sh]`,
     },
 
     ...setup,
