@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.4.0](https://github.com/stopsopaorg/LaunchKit/compare/v0.3.0...v0.4.0) (2026-12-28)
+
+
+### Features
+
+* **app:** show the description of a service in a tab of the detail view ([5dd8c61](https://github.com/stopsopaorg/LaunchKit/commit/5dd8c61d00387c3951461fc9f25452b2846a00fb))
+
+
+### Bug Fixes
+
+* **start:** report a script which stays up as running after 5 s instead of waiting 60 s ([cb69afa](https://github.com/stopsopaorg/LaunchKit/commit/cb69afac1bd22245207e79ef447a1872453fcde7))
+
 ## [0.3.0](https://github.com/stopsopaorg/LaunchKit/compare/v0.2.1...v0.3.0) (2026-12-28)
 
 
