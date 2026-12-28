@@ -75,7 +75,10 @@ jobs:
   build:
     needs: release-please
     if: ${{ needs.release-please.outputs.release_created == 'true' }}
-    runs-on: macos-26
+    # the self-hosted runner of the maintainer's mac (user ghrunner): the job waits in the queue of GitHub
+    # until the runner is started (xx ghrunner start), GitHub cancels it after 24 hours.
+    # No sudo in the steps: the user of the runner is a Standard user, a step would hang at "Password:"
+    runs-on: [self-hosted, macOS, ARM64]
     # the whole job takes about 3 minutes, the default limit is 6 hours
     timeout-minutes: 10
     steps:
