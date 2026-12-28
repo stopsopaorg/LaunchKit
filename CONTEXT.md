@@ -222,7 +222,7 @@ with levels `ok < info < warn < fail`:
 | `permissions` | owner and mode launchd accepts: user = yours, not group/world-writable; system = root:wheel 644. launchd silently refuses anything else |
 | `program` | executable is an absolute path, exists, is executable; the script argument of an interpreter exists; log directories exist (launchd does not create them); working directory exists; quarantine attribute; version-manager shim used as the program |
 | `privacy` | files under `~/Documents`, `~/Desktop`, `~/Downloads`, iCloud or `/Volumes`: macOS can block launchd jobs there without a prompt |
-| `root safety` | system domain only: whatever a root daemon runs must be owned by root and not writable by others |
+| `root safety` | system domain only: whatever a root daemon runs must be owned by root and not writable by others. Skipped (one info line) when `UserName` is another user than root: that daemon does not run as root |
 | `loaded` | launchd runs an older definition than the file (program, arguments or log paths differ): needs reload |
 | `state` | enabled / disabled / loaded / running / runs / last exit code, in words |
 | `restart` | the restart policy in words (derived from `KeepAlive`, `ThrottleInterval`, `StartInterval`) |

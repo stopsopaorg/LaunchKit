@@ -303,7 +303,13 @@ public struct Inspector {
         }
 
         // root safety
-        if s.domain == .system {
+        // A daemon with UserName runs as that user, not as root: files owned by somebody else
+        // than root give nobody root, so there is nothing to check (and they usually have to
+        // belong to that user, like the directory of a self-hosted GitHub Actions runner).
+        let runsAs = s["UserName"]?.stringValue ?? "root"
+        if s.domain == .system && runsAs != "root" {
+            checks.append(Check("root safety", .info, "system domain: loaded at boot by root but runs as \(runsAs) (UserName), so its files do not have to be root-owned. No Keychain, ssh-agent or GUI session"))
+        } else if s.domain == .system {
             var unsafe = false
             for f in files where fm.fileExists(atPath: f) {
                 guard let attrs = try? fm.attributesOfItem(atPath: f) else { continue }

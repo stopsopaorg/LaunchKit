@@ -326,6 +326,20 @@ final class PlannerTests: XCTestCase {
         XCTAssertFalse(r.checks.contains { $0.name == "root safety" && $0.level == .fail && $0.message.hasPrefix("/bin/sh:") })
     }
 
+    func testSystemDomainWithUserNameSkipsRootSafety() throws {
+        let script = dir + "/s.sh"
+        FileManager.default.createFile(atPath: script, contents: Data("#!/bin/sh\n".utf8))
+        let plist: [Value.Pair] = [.init("Label", .string("t.sys")), .init("ProgramArguments", .array([.string("/bin/sh"), .string(script)]))]
+        let asUser = Service(domain: .system, plist: plist + [.init("UserName", .string("ghrunner"))])
+        let r = Inspector(env: env, client: fake).report(asUser, disabled: [])
+        XCTAssertFalse(r.checks.contains { $0.name == "root safety" && $0.level == .fail })
+        XCTAssertTrue(r.checks.contains { $0.name == "root safety" && $0.level == .info && $0.message.contains("ghrunner") })
+        // UserName: root is still a root daemon
+        let asRoot = Service(domain: .system, plist: plist + [.init("UserName", .string("root"))])
+        let rr = Inspector(env: env, client: fake).report(asRoot, disabled: [])
+        XCTAssertTrue(rr.checks.contains { $0.name == "root safety" && $0.level == .fail && $0.message.contains(script) })
+    }
+
     func testPrivacyWarning() {
         let s = Service(plist: [.init("Label", .string("t.p")), .init("ProgramArguments", .array([.string("/bin/sh"), .string("~/Documents/x.sh")]))])
         let r = Inspector(env: env, client: fake).report(s, disabled: [])
