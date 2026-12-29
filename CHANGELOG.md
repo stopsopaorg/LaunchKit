@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.6.0](https://github.com/stopsopaorg/LaunchKit/compare/v0.5.0...v0.6.0) (2026-12-29)
+
+
+### Features
+
+* **app:** bounce the Dock icon while a flagged service is running ([19baac0](https://github.com/stopsopaorg/LaunchKit/commit/19baac0477fa933b508406078614707d784c4520))
+
 ## [0.5.0](https://github.com/stopsopaorg/LaunchKit/compare/v0.4.0...v0.5.0) (2026-12-29)
 
 
