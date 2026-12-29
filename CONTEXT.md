@@ -377,6 +377,8 @@ Plists in `/Library/LaunchDaemons`, target `system`, everything as root.
 - app: asks for the password on the first system-domain action, keeps it in memory until it quits,
   and runs that same CLI with `sudo -S` (password on stdin) with `--home` and `--config`, so root
   uses your config (`AdminPassword.swift`)
+- app, optional Touch ID (off by default, offered once, switched in Settings): the password is also saved in the
+  login Keychain and read after a fingerprint; the app enforces that, not the Keychain
 - no privileged helper (it would need Developer ID signing and notarization)
 - the config lives in your home and daemons run as root, so: nothing changes without the password,
   plists are written root:wheel 644, and the `root safety` check fails for any file a daemon runs

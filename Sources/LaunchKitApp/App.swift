@@ -22,6 +22,23 @@ struct LaunchKitApp: App {
                 Button("Refresh") { model.refresh() }.keyboardShortcut("r")
             }
         }
+        Settings { SettingsView() }
+    }
+}
+
+struct SettingsView: View {
+    @AppStorage(AdminPassword.touchIDKey) private var touchID = false
+
+    var body: some View {
+        Form {
+            Toggle("Unlock with Touch ID", isOn: Binding(get: { touchID }, set: { AdminPassword.setTouchID($0) }))
+                .disabled(!AdminPassword.touchIDAvailable)
+            Text(AdminPassword.touchIDAvailable
+                 ? "Saves the administrator password in your login Keychain. Off removes it."
+                 : "Touch ID is not available on this Mac.")
+                .font(.caption).foregroundStyle(.secondary)
+        }
+        .padding(20).frame(width: 380)
     }
 }
 
