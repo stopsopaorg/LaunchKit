@@ -37,6 +37,8 @@ struct SettingsView: View {
                  ? "Saves the administrator password in your login Keychain. Off removes it."
                  : "Touch ID is not available on this Mac.")
                 .font(.caption).foregroundStyle(.secondary)
+            Button("Ask me about Touch ID again") { AdminPassword.resetTouchIDOffer() }
+                .disabled(!AdminPassword.touchIDAvailable)
         }
         .padding(20).frame(width: 380)
     }

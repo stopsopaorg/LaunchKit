@@ -36,6 +36,13 @@ final class AdminPassword: @unchecked Sendable {
         if !on { SecItemDelete(keychainItem as CFDictionary) }
     }
 
+    /// Forgets the answer to the one-time offer (and the saved password): it is offered again after
+    /// the next accepted password.
+    static func resetTouchIDOffer() {
+        setTouchID(false)
+        UserDefaults.standard.removeObject(forKey: touchIDKey)
+    }
+
     private static var keychainItem: [String: Any] {
         [kSecClass as String: kSecClassGenericPassword,
          kSecAttrService as String: "launchkit.admin-password",
