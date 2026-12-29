@@ -18,7 +18,8 @@ Releases: [RELEASE.md](RELEASE.md).
 ## Config
 
 PascalCase keys are launchd keys, copied 1:1 (`man launchd.plist`); any key works. Lowercase keys
-are LaunchKit's: `domain`, `enabled`, `description`, `open_command`, `healthcheck`. A leading `~/`
+are LaunchKit's: `domain`, `enabled`, `description`, `open_command`, `healthcheck`, `dock_bounce`
+(`true`: the Dock icon bounces while the service is running and LaunchKit is open but not focused). A leading `~/`
 is expanded in every string value (a value that only *contains* `~/` is left alone).
 
 ### Run a script once per login / boot

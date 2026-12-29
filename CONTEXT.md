@@ -124,8 +124,9 @@ services:
 
 - **First letter uppercase = launchd key.** Kept in `Service.plist` as ordered pairs and copied into
   the plist as is. Any key launchd knows works, also ones LaunchKit has never heard of.
-- **Lowercase = LaunchKit key.** Exactly five: `domain`, `enabled`, `description`, `open_command`,
-  `healthcheck`. An unknown lowercase key is an error (a typo must not be silently ignored).
+- **Lowercase = LaunchKit key.** Exactly six: `domain`, `enabled`, `description`, `open_command`,
+  `healthcheck`, `dock_bounce` (the Dock icon of the open app bounces while the service is running
+  and the app is not the active one). An unknown lowercase key is an error (a typo must not be silently ignored).
 
 Top level: `version` (must be 1) and `services`. A top-level `open_command` of an older config is
 accepted and ignored (there was a global open command once, removed: files are always opened in

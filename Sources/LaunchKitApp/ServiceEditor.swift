@@ -67,7 +67,7 @@ struct EditorSheet: View {
                 }
             } else {
                 VStack(alignment: .leading, spacing: 8) {
-                    Text("The entry of config.yaml. PascalCase keys are launchd keys, copied 1:1; lowercase keys (domain, enabled, description, open_command, healthcheck) are LaunchKit's. `~/` is expanded in every value.")
+                    Text("The entry of config.yaml. PascalCase keys are launchd keys, copied 1:1; lowercase keys (domain, enabled, description, open_command, dock_bounce, healthcheck) are LaunchKit's. `~/` is expanded in every value.")
                         .font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
                     TextEditor(text: $yaml).font(.body.monospaced()).autocorrectionDisabled().border(.separator)
                     if let yamlError { Text(yamlError).foregroundStyle(.red).font(.callout).textSelection(.enabled) }
@@ -280,6 +280,9 @@ struct EditorSheet: View {
                 text($form.openCommand, "empty = the default app of macOS", lines: 1...8)
                 Button("Insert example") { form.openCommand = Templates.openCommandService }
                     .tip("Insert example", "Replaces the field with a command for Visual Studio Code which opens a project folder first and then the file at the right line. Change the two paths to yours.")
+            }
+            row(p, nil, "Dock icon", hint: "While the service is running and LaunchKit is open but not the active app.") {
+                Toggle("Bounce while running", isOn: $form.dockBounce)
             }
             row(p, "extraYAML", "Other launchd keys", hint: "YAML, copied into the plist as is. See man launchd.plist.") {
                 text($form.extraYAML, "Nice: 5", lines: 1...10)

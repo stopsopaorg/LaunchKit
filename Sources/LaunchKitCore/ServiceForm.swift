@@ -52,6 +52,7 @@ public struct ServiceForm: Equatable {
     public var stdoutPath = ""
     public var stderrPath = ""
     public var openCommand = ""
+    public var dockBounce = false
     /// Other launchd keys, as YAML.
     public var extraYAML = ""
 
@@ -81,6 +82,7 @@ public struct ServiceForm: Equatable {
         enabled = s.enabled
         description = s.description ?? ""
         openCommand = s.openCommand ?? ""
+        dockBounce = s.dockBounce
         label = take("Label", where: isString)?.stringValue ?? ""
 
         var args = take("ProgramArguments", where: { $0.stringArray != nil })?.stringArray ?? []
@@ -191,7 +193,8 @@ public struct ServiceForm: Equatable {
             health = Healthcheck(command: trimmed(healthCommand), interval: Int(trimmed(healthInterval)) ?? 0, retries: Int(trimmed(healthRetries)) ?? 0)
         }
         return Service(domain: domain, enabled: enabled, description: trimmed(description).isEmpty ? nil : trimmed(description),
-                       plist: plist, openCommand: trimmed(openCommand).isEmpty ? nil : openCommand, healthcheck: health)
+                       plist: plist, openCommand: trimmed(openCommand).isEmpty ? nil : openCommand, healthcheck: health,
+                       dockBounce: dockBounce)
     }
 
     // MARK: validation

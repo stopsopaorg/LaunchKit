@@ -150,7 +150,14 @@ struct ContentView: View {
         }
         .disabled(model.busy)
         .onAppear { model.refresh() }
-        .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in model.refresh() }
+        .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
+            model.updateDockBounce()
+            model.refresh()
+        }
+        .onReceive(NotificationCenter.default.publisher(for: NSApplication.didResignActiveNotification)) { _ in model.updateDockBounce() }
+        .onReceive(Timer.publish(every: 5, on: .main, in: .common).autoconnect()) { _ in
+            if !NSApp.isActive && model.watchesForDockBounce { model.refresh() }
+        }
         .sheet(item: $editor) { target in
             EditorSheet(target: target)
         }

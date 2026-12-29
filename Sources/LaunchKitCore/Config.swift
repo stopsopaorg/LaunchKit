@@ -51,12 +51,15 @@ public struct Service: Equatable {
     /// Shell command used by "Open" for this service's files; overrides the top-level one.
     public var openCommand: String?
     public var healthcheck: Healthcheck?
+    /// The Dock icon of the app bounces while this service is running.
+    public var dockBounce: Bool
     /// Set on the companion job generated from another service's `healthcheck:`; never written to config.
     public var derivedFrom: String?
     public var plist: [Value.Pair]
 
     public init(domain: Domain = .user, enabled: Bool = true, description: String? = nil, plist: [Value.Pair],
-                openCommand: String? = nil, healthcheck: Healthcheck? = nil, derivedFrom: String? = nil) {
+                openCommand: String? = nil, healthcheck: Healthcheck? = nil, derivedFrom: String? = nil,
+                dockBounce: Bool = false) {
         self.domain = domain
         self.enabled = enabled
         self.description = description
@@ -64,6 +67,7 @@ public struct Service: Equatable {
         self.openCommand = openCommand
         self.healthcheck = healthcheck
         self.derivedFrom = derivedFrom
+        self.dockBounce = dockBounce
     }
 
     public static let healthcheckSuffix = ".healthcheck"
@@ -345,6 +349,9 @@ public struct Config: Equatable {
             case "open_command":
                 guard let s = pair.value.stringValue else { throw ConfigError("\(at): open_command must be a string") }
                 service.openCommand = s
+            case "dock_bounce":
+                guard case .bool(let b) = pair.value else { throw ConfigError("\(at): dock_bounce must be true or false") }
+                service.dockBounce = b
             case "healthcheck":
                 guard case .dict(let fields) = pair.value else { throw ConfigError("\(at): healthcheck must be a mapping with `command`") }
                 var h = Healthcheck(command: "")
@@ -358,7 +365,7 @@ public struct Config: Equatable {
                 }
                 service.healthcheck = h
             default:
-                throw ConfigError("\(at): unknown key `\(pair.key)` (launchd keys are PascalCase; LaunchKit keys are domain, enabled, description, open_command, healthcheck)")
+                throw ConfigError("\(at): unknown key `\(pair.key)` (launchd keys are PascalCase; LaunchKit keys are domain, enabled, description, open_command, healthcheck, dock_bounce)")
             }
         }
         return service
@@ -416,6 +423,7 @@ public struct Config: Equatable {
         ]
         if let d = s.description { pairs.append((Node("description"), node(for: .string(d)))) }
         if let c = s.openCommand { pairs.append((Node("open_command"), node(for: .string(c)))) }
+        if s.dockBounce { pairs.append((Node("dock_bounce"), Node("true"))) }
         if let h = s.healthcheck {
             pairs.append((Node("healthcheck"), node(for: .dict([
                 .init("command", .string(h.command)), .init("interval", .int(h.interval)), .init("retries", .int(h.retries)),

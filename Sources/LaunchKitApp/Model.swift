@@ -32,6 +32,7 @@ final class Model: ObservableObject {
     @Published var preview: PlanPreview?
 
     private var pendingRefresh = false
+    private var attentionRequest: Int?
 
     /// The `launchkit` CLI shipped next to the app binary; used for the admin-prompt path.
     var cliPath: String {
@@ -106,6 +107,21 @@ final class Model: ObservableObject {
             reports = s.reports
             orphans = s.orphans
         }
+        updateDockBounce()
+    }
+
+    /// Whether the state has to be watched while the app is in the background.
+    var watchesForDockBounce: Bool { config.services.contains { $0.dockBounce } }
+
+    /// macOS bounces the icon until the app is activated, and not at all while it is the active one:
+    /// so this is called again each time the app loses the focus.
+    func updateDockBounce() {
+        let wanted = !NSApp.isActive && rows.contains { $0.report.service.dockBounce && $0.report.job.running }
+        if let id = attentionRequest, !wanted || NSApp.isActive {
+            NSApp.cancelUserAttentionRequest(id)
+            attentionRequest = nil
+        }
+        if wanted && attentionRequest == nil { attentionRequest = NSApp.requestUserAttention(.criticalRequest) }
     }
 
     /// Runs blocking work off the main thread, then refreshes the table.
