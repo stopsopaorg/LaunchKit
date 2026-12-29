@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.5.0](https://github.com/stopsopaorg/LaunchKit/compare/v0.4.0...v0.5.0) (2026-12-29)
+
+
+### Features
+
+* **app:** ask for the administrator password once per app session ([048e9a7](https://github.com/stopsopaorg/LaunchKit/commit/048e9a79478988b7e1f5e5df7ca51fec2a89d612))
+* **app:** reset the Touch ID offer in Settings ([048f7a3](https://github.com/stopsopaorg/LaunchKit/commit/048f7a3d72caa424fc6de0613218f8a5875c8d48))
+* **app:** unlock the administrator password with Touch ID ([0c0c87f](https://github.com/stopsopaorg/LaunchKit/commit/0c0c87f0adb57e399b082abdbe8a6b09e011754a))
+
 ## [0.4.0](https://github.com/stopsopaorg/LaunchKit/compare/v0.3.0...v0.4.0) (2026-12-28)
 
 
