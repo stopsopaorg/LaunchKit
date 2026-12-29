@@ -208,7 +208,7 @@ struct ContentView: View {
                     .tip(row.report.service.domain == .user ? "Runs at login, as you" : "Runs at boot, as root",
                          row.report.service.domain == .user
                          ? "Loaded when you log in. Has your Keychain, ssh-agent and GUI session. Its plist is in ~/Library/LaunchAgents."
-                         : "Loaded when the Mac starts, before anyone logs in. No Keychain, ssh-agent or GUI. Its plist is in /Library/LaunchDaemons and every change asks for an administrator password.")
+                         : "Loaded when the Mac starts, before anyone logs in. No Keychain, ssh-agent or GUI. Its plist is in /Library/LaunchDaemons and changes need the administrator password, asked once until you quit.")
             }.width(96)
             TableColumn("Plist") { row in
                 Text(row.report.sync.title + (row.report.sync == .inSync && !row.report.marked ? " (not adopted)" : ""))

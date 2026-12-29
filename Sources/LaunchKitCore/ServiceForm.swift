@@ -325,7 +325,7 @@ public struct ServiceForm: Equatable {
             p.warnings.append("No log files: launchd discards the output, there will be nothing to look at when it fails")
         }
         if domain == .system {
-            p.warnings.append("System domain: runs as root at boot, saving asks for an administrator password. The script must be owned by root, and there is no Keychain, ssh-agent or GUI")
+            p.warnings.append("System domain: runs as root at boot, saving needs the administrator password, asked once until you quit. The script must be owned by root, and there is no Keychain, ssh-agent or GUI")
         }
 
         // anything the model itself refuses and the form did not catch

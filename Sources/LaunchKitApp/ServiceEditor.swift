@@ -116,7 +116,7 @@ struct EditorSheet: View {
             row(p, nil, "Runs") {
                 Picker("", selection: $form.domain) {
                     choice("At login, as you", "user domain: has your Keychain, ssh-agent and GUI session. No password needed.").tag(Domain.user)
-                    choice("At boot, as root", "system domain: before anyone logs in, no user session. Saving asks for an administrator password.").tag(Domain.system)
+                    choice("At boot, as root", "system domain: before anyone logs in, no user session. Saving needs the administrator password, asked once until you quit.").tag(Domain.system)
                 }.pickerStyle(.radioGroup).labelsHidden()
             }
             Divider()

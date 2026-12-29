@@ -144,7 +144,7 @@ final class Model: ObservableObject {
             text += "\(item.label)  [\(item.domain.rawValue)]\n"
             for a in item.actions { text += "   • \(a.describe(env))\n" }
         }
-        if !system.isEmpty { text += "\nSystem-domain changes ask for an administrator password." }
+        if !system.isEmpty { text += "\nSystem-domain changes need the administrator password, asked once until you quit." }
         preview = PlanPreview(title: only == nil ? "Sync with config" : "Sync \(only!.sorted().joined(separator: ", "))",
                               userPlan: user, systemPlan: system, text: text)
     }
@@ -164,11 +164,7 @@ final class Model: ObservableObject {
     }
 
     nonisolated static func elevate(cli: String, env: Env, args: [String]) throws {
-        func quote(_ s: String) -> String { "'" + s.replacingOccurrences(of: "'", with: "'\\''") + "'" }
-        let command = ([cli] + args + ["--home", env.home, "--config", env.configPath]).map(quote).joined(separator: " ")
-        let escaped = command.replacingOccurrences(of: "\\", with: "\\\\").replacingOccurrences(of: "\"", with: "\\\"")
-        let script = "do shell script \"\(escaped) 2>&1\" with prompt \"LaunchKit wants to change system launch daemons.\" with administrator privileges"
-        let r = Shell.run("/usr/bin/osascript", ["-e", script])
+        let r = try AdminPassword.shared.sudo([cli] + args + ["--home", env.home, "--config", env.configPath])
         if !r.ok { throw SyncError(message: r.message) }
     }
 

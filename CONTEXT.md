@@ -91,7 +91,7 @@ The CLI sits in `Resources`, not in `MacOS`: the filesystem is case-insensitive,
 
 `Env` holds all these paths and can be redirected for tests: `LAUNCHKIT_HOME`,
 `LAUNCHKIT_AGENTS_DIR`, `LAUNCHKIT_DAEMONS_DIR`, and the CLI options `--config`, `--home`.
-Under root (`sudo`, or the admin prompt of the app) the home is the invoking user's, never root's.
+Under root (`sudo`, or through the app) the home is the invoking user's, never root's.
 
 ## 5. The config
 
@@ -374,10 +374,11 @@ never started.
 Plists in `/Library/LaunchDaemons`, target `system`, everything as root.
 
 - CLI: `sudo launchkit sync --system`; `start` / `stop` / `restart` with sudo
-- app: an administrator prompt (`osascript ... with administrator privileges`) which runs that same
-  CLI with `--home` and `--config`, so root uses your config
+- app: asks for the password on the first system-domain action, keeps it in memory until it quits,
+  and runs that same CLI with `sudo -S` (password on stdin) with `--home` and `--config`, so root
+  uses your config (`AdminPassword.swift`)
 - no privileged helper (it would need Developer ID signing and notarization)
-- the config lives in your home and daemons run as root, so: nothing changes without the prompt,
+- the config lives in your home and daemons run as root, so: nothing changes without the password,
   plists are written root:wheel 644, and the `root safety` check fails for any file a daemon runs
   which you could modify without root
 
